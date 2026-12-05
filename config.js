@@ -1,6 +1,4 @@
-// Preenche depois de criares o projeto no Supabase (ver LEIA-ME.md).
-// Aqui vai SÓ a chave pública (publishable / anon). Nunca a chave secreta.
 window.CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_KEY: ""
+  SUPABASE_URL: "https://wadgobnftfvpclvubxza.supabase.co",
+  SUPABASE_KEY: "sb_publishable_5sH4DmABEOcauxUV9u50Gw_i6zOSq7n"
 };
