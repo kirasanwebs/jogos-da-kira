@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogos da Kira</title>
+<meta name="theme-color" content="#c53a3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="icon" href="img/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="badges.css">
+</head>
+<body>
+<div id="loading">
+<div class="ph"><img data-kira alt="Kira"></div>
+<h1>Jogos da Kira</h1>
+<p class="tip" id="tip">A começar...</p>
+<div class="bar"><i id="fill"></i></div>
+<p class="pct" id="pct">0%</p>
+</div>
+<main>
+<div id="menu" hidden>
+<div class="top"><a class="live" id="live" href="https://www.twitch.tv/its_kirasan" target="_blank" rel="noopener"><i></i><span>Canal na Twitch</span></a>
+<button class="ic sino" id="bsino" type="button">🔔<b hidden></b></button><button class="ic" id="bsom"></button><button class="ic" id="btema"></button></div>
+<header class="mh"><img data-kira class="av" alt=""><div><h1>Jogos da Kira</h1><p class="sub">Escolhe um jogo para começar.</p></div></header>
+<button class="mini conta" id="bconta" type="button">Iniciar sessão</button>
+<div id="perfil" class="card"></div>
+<button class="gc destaque" data-g="wordle"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="15" height="15" rx="5" fill="#5aa37a"/><rect x="22" y="3" width="15" height="15" rx="5" fill="#e5b53c"/><rect x="3" y="22" width="15" height="15" rx="5" fill="#e5b53c"/><rect x="22" y="22" width="15" height="15" rx="5" fill="#9a8f84"/></svg></span><span class="gt"><span class="gn">Wordle da Kira</span><span class="gd">Adivinha a palavra do dia em 6 tentativas. Tem palavras e piadas do canal.</span><span class="chips"><em>Diário</em><em>5 letras</em><em>6 tentativas</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="seq"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="11" cy="11" r="8" fill="#c53a3a"/><circle cx="29" cy="11" r="8" fill="#5f86b0"/><circle cx="11" cy="29" r="8" fill="#e9c77b"/><circle cx="29" cy="29" r="8" fill="#5aa37a"/></svg></span><span class="gt"><span class="gn">Sequência</span><span class="gd">Repete a ordem das cores que se acendem. Cada ronda fica mais longa.</span><span class="chips"><em>Arcade</em><em>Cada vez mais difícil</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="memoria"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="15" height="15" rx="5" fill="#5f86b0"/><rect x="22" y="3" width="15" height="15" rx="5" fill="#e9c77b"/><rect x="3" y="22" width="15" height="15" rx="5" fill="#e9c77b"/><rect x="22" y="22" width="15" height="15" rx="5" fill="#5f86b0"/></svg></span><span class="gt"><span class="gn">Memória</span><span class="gd">Vira as cartas e encontra os pares com o menor número de jogadas.</span><span class="chips"><em>Puzzle</em><em>8 pares</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="bingo"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="34" height="34" rx="10" fill="#c53a3a"/><circle cx="13" cy="13" r="3" fill="#fff"/><circle cx="20" cy="13" r="3" fill="#fff"/><circle cx="27" cy="13" r="3" fill="#fff"/><circle cx="13" cy="20" r="3" fill="#fff"/><circle cx="20" cy="20" r="3" fill="#e9c77b"/><circle cx="27" cy="20" r="3" fill="#fff"/><circle cx="13" cy="27" r="3" fill="#fff"/><circle cx="20" cy="27" r="3" fill="#fff"/><circle cx="27" cy="27" r="3" fill="#fff"/></svg></span><span class="gt"><span class="gn">Bingo da live</span><span class="gd">Marca o que for acontecendo enquanto vês a live e faz linha.</span><span class="chips"><em>Durante a live</em><em>Cartela 5x5</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="reflexos"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="#c53a3a"/><circle cx="20" cy="20" r="10" fill="#fffaf1"/><circle cx="20" cy="20" r="4.5" fill="#c53a3a"/></svg></span><span class="gt"><span class="gn">Reflexos</span><span class="gd">Toca no alvo o mais depressa que conseguires durante 20 segundos.</span><span class="chips"><em>Arcade</em><em>20 segundos</em></span></span><span class="play">Jogar</span></button>
+<div class="gc soon"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 10v20M10 20h20" stroke="#9a8f84" stroke-width="4" stroke-linecap="round"/></svg></span><span class="gt"><span class="gn">Mais jogos em breve</span><span class="gd">Há novidades a caminho.</span></span></div>
+</div>
+<div id="gbar" hidden><button class="back" id="back">← Menu</button><strong id="gname"></strong></div>
+
+<section id="wordle" hidden>
+<p class="msg" id="wmsg"></p>
+<div id="grid"></div>
+<div class="kb" id="kb"></div>
+<div id="wend" hidden><p class="stats" id="wst"></p><button class="go" id="wnovo">Nova palavra</button><button class="go" id="wshare">Partilhar resultado</button></div>
+</section>
+
+<section id="seq" hidden><p class="msg" id="smsg">Repete a sequência de cores. Carrega em Começar.</p><div id="sg"></div><div class="again"><button class="go" id="sre">Começar</button></div></section>
+<section id="memoria" hidden><p class="msg" id="mmsg"></p><div id="mg"></div><div class="again"><button class="go" id="mre">Recomeçar</button></div></section>
+<section id="bingo" hidden><p class="msg" id="bmsg"></p><div id="bgrid"></div><div class="again"><button class="go" id="bre">Nova cartela</button></div></section>
+<section id="reflexos" hidden><p class="msg" id="rmsg">Toca no alvo o mais depressa que conseguires. Tens 20 segundos.</p><div id="rarena"></div><div class="again"><button class="go" id="rre">Começar</button></div></section>
+<div id="lb" class="card" hidden></div>
+</main>
+<div id="painel" hidden><div id="folha" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="js/palavras.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/app.js"></script>
+<script src="js/online.js"></script>
+</body>
+</html>
