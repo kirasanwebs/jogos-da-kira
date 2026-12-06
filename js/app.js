@@ -1,12 +1,16 @@
 /* ====== EDITA AQUI ====== */
-// Palavras do canal (5 letras, sem acentos). A palavra do dia sai desta lista + das palavras base.
+// Palavras do canal (5 letras, sem acentos). As palavras do jogo saem desta lista + das palavras base.
 const PALAVRAS_DO_CANAL = ["kiras","megan","croce","susto"].filter(w=>w.length===5);
 /* ========================= */
 
 const BASE = ["amigo","bruxa","carro","calor","doces","festa","gatos","jogos","lindo","livro","mundo","noite","ondas","pizza","praia","festa","queda","risos","samba","tempo","torta","unhas","vento","vozes","zebra","jogar","sorte","carta","chuva","dente","fofos","feliz","amor","bravo","magia","casal","tigre","nuvem","forte","nobre","pedra","salto","grito","ritmo","tinta","verde","rosas","bolos","plano","truco","cobra","festa"].filter(w=>w.length===5);
 const LISTA = [...new Set([...PALAVRAS_DO_CANAL,...BASE])];
-const hoje = new Date(); const dia = Math.floor(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate())/864e5);
-const ALVO = LISTA[dia % LISTA.length];
+// Cada pessoa (browser) tem a sua própria ordem de palavras, sem repetir até acabar a lista.
+let semente=0,pos=0;try{semente=Number(localStorage.getItem("kira.ordem"))||0;pos=Number(localStorage.getItem("kira.pos"))||0}catch(e){}
+if(!semente){semente=crypto.getRandomValues(new Uint32Array(1))[0]||1;try{localStorage.setItem("kira.ordem",semente)}catch(e){}}
+function baralha(lista,s){const a=[...lista];for(let i=a.length-1;i>0;i--){s^=s<<13;s^=s>>>17;s^=s<<5;const j=(s>>>0)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const palavraEm=p=>baralha(LISTA,(semente+Math.floor(p/LISTA.length))|0||1)[p%LISTA.length];
+let ALVO=palavraEm(pos);
 
 const $ = id=>document.getElementById(id);
 const IMG="img/kira.jpg";
@@ -48,20 +52,28 @@ function enviar(){
   if(!atual||rank[res[i]]>rank[atual]){k.classList.remove("ok","mid","no");k.classList.add(res[i])}});
  if(cur===ALVO){msg("Acertaste em "+(tent+1)+(tent?" tentativas!":" tentativa!"));fim=true;acabou(true);return}
  tent++;cur="";
- if(tent===6){msg("Era “"+ALVO.toUpperCase()+"”. Volta amanhã!");fim=true;acabou(false)}else msg("");
+ if(tent===6){msg("Era “"+ALVO.toUpperCase()+"”.");fim=true;acabou(false)}else msg("");
 }
 function acabou(win){
  if(!repondo){Extra.fim("wordle",win?7-(tent+1):0,{win,tentativas:tent+1});}
  let s={j:0,v:0,seq:0,ult:0};
  try{s=Object.assign(s,JSON.parse(localStorage.getItem("kira.w")||"{}"));
-  if(s.ult!==dia){s.j++;if(win){s.v++;s.seq=(s.ult===dia-1?s.seq:0)+1}else s.seq=0;s.ult=dia;localStorage.setItem("kira.w",JSON.stringify(s))}}catch(e){}
+  if(s.pos!==pos){s.j++;if(win){s.v++;s.seq++}else s.seq=0;s.pos=pos;localStorage.setItem("kira.w",JSON.stringify(s))}}catch(e){}
  $("wst").textContent=s.j?"Jogos "+s.j+" · Vitórias "+s.v+" · Sequência "+s.seq:"";
  $("wend").hidden=false;
  $("wshare").onclick=()=>Extra.partilhar({jogo:"Wordle da Kira",destaque:(win?tent+1:"X")+"/6",grelha:hist});
 }
 let palavras=[],repondo=false;
-function guardaW(){try{localStorage.setItem("kira.wd",JSON.stringify({dia,alvo:ALVO,palavras}))}catch(e){}}
-try{const g=JSON.parse(localStorage.getItem("kira.wd"));if(g&&g.dia===dia&&g.alvo===ALVO){repondo=true;g.palavras.forEach(w=>{cur=w;desenha();enviar()});repondo=false}}catch(e){repondo=false}
+function guardaW(){try{localStorage.setItem("kira.wd",JSON.stringify({pos,alvo:ALVO,palavras}))}catch(e){}}
+try{const g=JSON.parse(localStorage.getItem("kira.wd"));if(g&&g.pos===pos&&g.alvo===ALVO){repondo=true;g.palavras.forEach(w=>{cur=w;desenha();enviar()});repondo=false}}catch(e){repondo=false}
+function novaPalavra(){
+ pos++;ALVO=palavraEm(pos);try{localStorage.setItem("kira.pos",pos)}catch(e){}
+ cur="";tent=0;fim=false;hist=[];palavras=[];guardaW();
+ rows.forEach(d=>[...d.children].forEach(t=>{t.className="t";t.textContent="";t.style.animationDelay=""}));
+ Object.values(keys).forEach(k=>k.classList.remove("ok","mid","no"));
+ $("wend").hidden=true;msg("");
+}
+$("wnovo").onclick=e=>{e.currentTarget.blur();novaPalavra()};
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if($("wordle").hidden)return;if(e.key==="Enter"){if(e.target.closest&&e.target.closest("button:not(.k),a"))return;e.preventDefault()}tecla(e.key.length===1?e.key.toLowerCase():e.key)});
 
 /* ---- Memória ---- */
