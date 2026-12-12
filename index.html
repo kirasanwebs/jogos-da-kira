@@ -10,7 +10,6 @@
 <link rel="icon" href="img/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="badges.css">
 </head>
 <body>
 <div id="loading">
@@ -32,6 +31,7 @@
 <button class="gc" data-g="memoria"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="15" height="15" rx="5" fill="#5f86b0"/><rect x="22" y="3" width="15" height="15" rx="5" fill="#e9c77b"/><rect x="3" y="22" width="15" height="15" rx="5" fill="#e9c77b"/><rect x="22" y="22" width="15" height="15" rx="5" fill="#5f86b0"/></svg></span><span class="gt"><span class="gn">Memória</span><span class="gd">Vira as cartas e encontra os pares com o menor número de jogadas.</span><span class="chips"><em>Puzzle</em><em>8 pares</em></span></span><span class="play">Jogar</span></button>
 <button class="gc" data-g="bingo"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="34" height="34" rx="10" fill="#c53a3a"/><circle cx="13" cy="13" r="3" fill="#fff"/><circle cx="20" cy="13" r="3" fill="#fff"/><circle cx="27" cy="13" r="3" fill="#fff"/><circle cx="13" cy="20" r="3" fill="#fff"/><circle cx="20" cy="20" r="3" fill="#e9c77b"/><circle cx="27" cy="20" r="3" fill="#fff"/><circle cx="13" cy="27" r="3" fill="#fff"/><circle cx="20" cy="27" r="3" fill="#fff"/><circle cx="27" cy="27" r="3" fill="#fff"/></svg></span><span class="gt"><span class="gn">Bingo da live</span><span class="gd">Marca o que for acontecendo enquanto vês a live e faz linha.</span><span class="chips"><em>Durante a live</em><em>Cartela 5x5</em></span></span><span class="play">Jogar</span></button>
 <button class="gc" data-g="reflexos"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="#c53a3a"/><circle cx="20" cy="20" r="10" fill="#fffaf1"/><circle cx="20" cy="20" r="4.5" fill="#c53a3a"/></svg></span><span class="gt"><span class="gn">Reflexos</span><span class="gd">Toca no alvo o mais depressa que conseguires durante 20 segundos.</span><span class="chips"><em>Arcade</em><em>20 segundos</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="roleta"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="#f8d3ee"/><path d="M20 20 L20 4 A16 16 0 0 1 31.3 8.7Z" fill="#9ea2f4"/><path d="M20 20 L20 36 A16 16 0 0 1 8.7 31.3Z" fill="#c7f6cd"/><path d="M20 20 L4 20 A16 16 0 0 1 8.7 8.7Z" fill="#f9f6b4"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg></span><span class="gt"><span class="gn">Roleta da Kira</span><span class="gd">Gira a roleta e vê que desafio ou consequência calha.</span></span></button>
 <div class="gc soon"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 10v20M10 20h20" stroke="#9a8f84" stroke-width="4" stroke-linecap="round"/></svg></span><span class="gt"><span class="gn">Mais jogos em breve</span><span class="gd">Há novidades a caminho.</span></span></div>
 </div>
 <div id="gbar" hidden><button class="back" id="back">← Menu</button><strong id="gname"></strong></div>
@@ -47,6 +47,11 @@
 <section id="memoria" hidden><p class="msg" id="mmsg"></p><div id="mg"></div><div class="again"><button class="go" id="mre">Recomeçar</button></div></section>
 <section id="bingo" hidden><p class="msg" id="bmsg"></p><div id="bgrid"></div><div class="again"><button class="go" id="bre">Nova cartela</button></div></section>
 <section id="reflexos" hidden><p class="msg" id="rmsg">Toca no alvo o mais depressa que conseguires. Tens 20 segundos.</p><div id="rarena"></div><div class="again"><button class="go" id="rre">Começar</button></div></section>
+<section id="roleta" hidden>
+<div class="rcard vazio" id="rcard" aria-live="polite"><p class="nome" id="rnome">Gira a roleta</p><p class="desc" id="rdesc">Clica na roleta ou no botão (ou Ctrl+Enter). Aqui aparece o que calhou e o que significa.</p></div>
+<div class="rstage"><canvas id="rwheel" width="900" height="900" tabindex="0" aria-label="Roleta, clica para girar"></canvas><img class="rhub" alt="" src="img/roleta-hub.png"><div class="rptr" id="rptr"></div></div>
+<div class="again"><button class="go" id="rbtn" type="button">Girar</button></div>
+</section>
 <div id="lb" class="card" hidden></div>
 </main>
 <div id="painel" hidden><div id="folha" role="dialog" aria-modal="true"></div></div>
@@ -57,6 +62,6 @@
 <script src="js/extra.js"></script>
 <script src="js/app.js"></script>
 <script src="js/online.js"></script>
-<script src="badges.js"></script>
+<script src="js/roleta.js"></script>
 </body>
 </html>
