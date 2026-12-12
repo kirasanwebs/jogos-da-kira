@@ -1,2 +1,2 @@
-.bdg{display:inline-block;width:1.1em;height:1.1em;margin-left:.3em;vertical-align:-.18em;flex:none}
-.bdg img{width:100%;height:100%;display:block}
+.bdg{display:inline-block!important;width:1.15em!important;height:1.15em!important;margin-left:.35em;vertical-align:-.2em;line-height:0;flex:none}
+.bdg img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important}
