@@ -21,7 +21,7 @@ function carregar(){$("fill").style.width="100%";$("pct").textContent="100%";$("
 if(document.readyState==="complete")carregar();else addEventListener("load",carregar);
 setTimeout(entrar,4000);
 const vista=f=>document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches?document.startViewTransition(f):f();
-const nomes={wordle:"Wordle da Kira",seq:"Sequência",memoria:"Memória",bingo:"Bingo da live",reflexos:"Reflexos"};
+const nomes={wordle:"Wordle da Kira",seq:"Sequência",memoria:"Memória",bingo:"Bingo da live",reflexos:"Reflexos",roleta:"Roleta da Kira"};
 document.querySelectorAll(".gc[data-g]").forEach(b=>b.onclick=()=>vista(()=>{const g=b.dataset.g;
  $("menu").hidden=true;$("gbar").hidden=false;document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==g);$("gname").textContent=nomes[g];$("lb").dataset.g=g;Extra.abrir(g);scrollTo(0,0)}));
 $("back").onclick=()=>vista(()=>{$("gbar").hidden=true;paraJogos();document.querySelectorAll("main section").forEach(s=>s.hidden=true);$("menu").hidden=false;Extra.abrir(null);scrollTo(0,0)});
