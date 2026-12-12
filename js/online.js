@@ -13,7 +13,7 @@ const botao=(t,c,f)=>{const b=el("button",c,t);b.type="button";b.onclick=f;retur
 const EMBLEMAS={kira:"img/badge-kira.svg",criador:"img/badge-criador.svg"};
 const ALT={kira:"verificado",criador:"criador"};
 let emb={};
-function ico(id){const k=id&&emb[id];if(!k||!EMBLEMAS[k])return null;const s=el("span","bdg"),i=el("img");i.src=EMBLEMAS[k];i.alt=ALT[k];s.appendChild(i);return s}
+function ico(id){const k=id&&emb[id];if(!k||!EMBLEMAS[k])return null;const s=el("span","bdg"),i=el("img");i.src=EMBLEMAS[k];i.alt=ALT[k];s.style.cssText="display:inline-block;width:1.15em;height:1.15em;margin-left:.35em;vertical-align:-.2em;line-height:0";i.style.cssText="display:block;width:100%;height:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none";s.appendChild(i);return s}
 async function carregaEmblemas(){try{const{data}=await db.rpc("badges");if(Array.isArray(data)){emb={};data.forEach(x=>{emb[x.user_id]=x.badge})}}catch(e){}}
 
 async function rpc(n,a){const{data,error}=await db.rpc(n,a);if(error){Extra.aviso("Algo correu mal. Tenta outra vez.");throw error}return data}
