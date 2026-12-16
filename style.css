@@ -148,3 +148,5 @@ main.larga{max-width:1060px}
 #roleta .rptr{position:absolute;right:-18px;top:50%;width:40px;height:30px;transform:translateY(-50%);background:linear-gradient(135deg,#fff,#a9acf5);clip-path:polygon(0 50%,100% 0,100% 100%);filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));pointer-events:none}
 #rwheel:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 #roleta .again{margin-top:0}
+main:has(#roleta:not([hidden])){max-width:1060px}
+#roleta .rstage{min-width:260px}
