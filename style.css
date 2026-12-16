@@ -158,3 +158,16 @@ main:has(#roleta:not([hidden])){max-width:1560px;padding-left:28px;padding-right
 #roleta .rtabela hr{border:0;border-top:1px solid var(--rline);margin:6px 0;width:100%}
 @media (min-width:821px){#roleta{grid-template-columns:minmax(0,360px) minmax(0,1fr) 250px;gap:40px;min-height:calc(100vh - 110px)}#roleta .rcard .nome{font-size:2.1rem}#roleta .rcard .desc{font-size:1.15rem}#roleta .rtabela{font-size:1.15rem}}
 @media (max-width:820px){#roleta .rbtn{align-self:center}#roleta .rinfo{align-items:stretch}}
+#roleta .rpager{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:10px}
+#roleta .rtabs{display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--rcard);border:1px solid var(--rline);backdrop-filter:blur(8px)}
+#roleta .rtabs button{font:inherit;font-weight:700;font-size:.95rem;border:0;border-radius:99px;padding:9px 22px;background:transparent;color:var(--rmut);cursor:pointer;transition:background .25s,color .25s,transform .15s}
+#roleta .rtabs button:hover:not(:disabled){color:var(--rtx)}
+#roleta .rtabs button.sel{background:linear-gradient(135deg,#f7d1ec,#c9b6f5);color:#2d2238;box-shadow:0 6px 20px rgba(200,150,240,.35)}
+#roleta .rseta{font:inherit;font-size:1.5rem;font-weight:700;line-height:1;width:42px;height:42px;border-radius:50%;border:1px solid var(--rline);background:var(--rcard);color:var(--rtx);cursor:pointer;backdrop-filter:blur(8px);transition:transform .15s,opacity .2s}
+#roleta .rseta:hover:not(:disabled){transform:scale(1.08)}
+#roleta .rpager button:disabled{opacity:.4;cursor:default}
+#roleta .rpager button:focus-visible{outline:3px solid #9a9ef2;outline-offset:2px}
+#roleta .rstage.troca{animation:rtroca .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes rtroca{from{transform:scale(.92) rotate(-6deg);opacity:.3}to{transform:none;opacity:1}}
+@media (min-width:821px){#roleta{min-height:calc(100vh - 170px)}#roleta .rstage{max-width:min(820px,calc(100vh - 190px))}}
+@media (prefers-reduced-motion:reduce){#roleta .rstage.troca{animation:none}}
