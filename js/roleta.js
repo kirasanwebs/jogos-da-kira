@@ -19,11 +19,11 @@ function draw(){
   ctx.beginPath();ctx.moveTo(C,C);ctx.arc(C,C,R,a0,a1);ctx.closePath();ctx.fillStyle=S[i][2];ctx.fill();
   ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;ctx.stroke();
   ctx.save();ctx.translate(C,C);ctx.rotate(a0+A/2);ctx.fillStyle="#4a3d5c";ctx.textAlign="right";ctx.textBaseline="middle";
-  ctx.font=(S[i][0]==="Discutir"?"700 60px":"700 42px")+" 'Bricolage Grotesque','DM Sans',system-ui,sans-serif";
+  ctx.font=(S[i][0]==="Discutir"?"500 60px":"500 42px")+" Quicksand,'DM Sans',system-ui,sans-serif";
   ctx.fillText(S[i][0],R-34,0,R*.52);ctx.restore();
  }
 }
-draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+draw();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("500 42px Quicksand"),document.fonts.load("500 60px Quicksand")]).then(draw).catch(function(){});
 let rot=0,busy=false;const card=document.getElementById("rcard"),btn=document.getElementById("rbtn"),ptr=document.getElementById("rptr");
 function spin(){
  if(busy)return;busy=true;btn.disabled=true;
