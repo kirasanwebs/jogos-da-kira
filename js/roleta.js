@@ -40,8 +40,7 @@ function spin(){
   busy=false;btn.disabled=false;
   if(window.Extra&&Extra.vibra)Extra.vibra(60)}
  rot=end;
- const reduz=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const an=cv.animate([{transform:"rotate("+start+"deg)"},{transform:"rotate("+end+"deg)"}],{duration:reduz?10:dur,easing:"cubic-bezier(.12,.62,.08,1)"});
+ const an=cv.animate([{transform:"rotate("+start+"deg)"},{transform:"rotate("+end+"deg)"}],{duration:dur,easing:"cubic-bezier(.12,.62,.08,1)"});
  cv.style.transform="rotate("+end+"deg)";
  an.onfinish=fim;
 }
