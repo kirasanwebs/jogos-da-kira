@@ -135,7 +135,7 @@ summary{cursor:pointer;font-weight:700;font-size:.92rem}
 html:has(#roleta:not([hidden])) body{background:radial-gradient(ellipse at 20% 0%,var(--rbg1),var(--rbg2) 70%) fixed;color:var(--rtx)}
 html:has(#roleta:not([hidden])) body::before{display:none}
 html:has(#roleta:not([hidden])) #gbar{color:var(--rtx)}
-main:has(#roleta:not([hidden])){max-width:1240px}
+main:has(#roleta:not([hidden])){max-width:1560px;padding-left:28px;padding-right:28px}
 #roleta{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;color:var(--rtx);font-family:'Quicksand','DM Sans',system-ui,sans-serif;font-weight:500}
 #roleta .rinfo{display:flex;flex-direction:column;gap:16px}
 #roleta .rtitulo{margin:0;font-family:'Quicksand',system-ui,sans-serif;font-size:clamp(2rem,5vw,2.9rem);font-weight:700;line-height:1.05;letter-spacing:-.01em}
@@ -148,7 +148,7 @@ main:has(#roleta:not([hidden])){max-width:1240px}
 #roleta .rbtn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 26px;color:#2d2238;background:linear-gradient(135deg,#f7d1ec,#c9b6f5);cursor:pointer;box-shadow:0 6px 20px rgba(200,150,240,.35);align-self:flex-start;transition:transform .15s}
 #roleta .rbtn:hover{transform:translateY(-1px)}#roleta .rbtn:disabled{opacity:.55;cursor:default;transform:none}
 #roleta .rbtn:focus-visible,#rwheel:focus-visible{outline:3px solid #9a9ef2;outline-offset:3px}
-#roleta .rstage{position:relative;width:calc(100% - 24px);min-width:260px;max-width:560px;aspect-ratio:1;margin:8px auto}
+#roleta .rstage{position:relative;width:calc(100% - 30px);min-width:260px;max-width:min(820px,calc(100vh - 130px));aspect-ratio:1;margin:0 auto}
 #rwheel{position:relative;width:100%;height:100%;border-radius:50%;cursor:pointer;will-change:transform}
 #roleta .rstage::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 12px 50px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.08)}
 #roleta .rhub{position:absolute;left:50%;top:50%;width:30%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 6px #fff,0 4px 18px rgba(0,0,0,.3);pointer-events:none}
@@ -156,5 +156,5 @@ main:has(#roleta:not([hidden])){max-width:1240px}
 #roleta .rtabela{background:var(--rcard);border:1px solid var(--rline);border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1.05rem}
 #roleta .rtabela p{margin:0}#roleta .rtabela b{color:var(--rac)}
 #roleta .rtabela hr{border:0;border-top:1px solid var(--rline);margin:6px 0;width:100%}
-@media (min-width:821px){#roleta{grid-template-columns:minmax(0,360px) minmax(0,1fr) 240px;gap:36px}}
+@media (min-width:821px){#roleta{grid-template-columns:minmax(0,360px) minmax(0,1fr) 250px;gap:40px;min-height:calc(100vh - 110px)}#roleta .rcard .nome{font-size:2.1rem}#roleta .rcard .desc{font-size:1.15rem}#roleta .rtabela{font-size:1.15rem}}
 @media (max-width:820px){#roleta .rbtn{align-self:center}#roleta .rinfo{align-items:stretch}}
