@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="icon" href="img/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,9 +48,10 @@
 <section id="bingo" hidden><p class="msg" id="bmsg"></p><div id="bgrid"></div><div class="again"><button class="go" id="bre">Nova cartela</button></div></section>
 <section id="reflexos" hidden><p class="msg" id="rmsg">Toca no alvo o mais depressa que conseguires. Tens 20 segundos.</p><div id="rarena"></div><div class="again"><button class="go" id="rre">Começar</button></div></section>
 <section id="roleta" hidden>
-<div class="rinfo"><div class="rcard vazio" id="rcard" aria-live="polite"><p class="nome" id="rnome">Gira a roleta</p><p class="desc" id="rdesc">Clica na roleta ou no botão (ou Ctrl+Enter). Aqui aparece o que calhou e o que significa.</p></div>
-<button class="go" id="rbtn" type="button">Girar</button></div>
+<div class="rinfo"><h2 class="rtitulo">Wheel of Madness</h2><div class="rcard vazio" id="rcard" aria-live="polite"><p class="nome" id="rnome">Gira a roleta</p><p class="desc" id="rdesc">Clica na roleta ou no botão (ou Ctrl+Enter). Aqui aparece o que calhou e o que significa.</p></div>
+<button class="rbtn" id="rbtn" type="button">Girar</button></div>
 <div class="rstage"><canvas id="rwheel" width="900" height="900" tabindex="0" aria-label="Roleta, clica para girar"></canvas><img class="rhub" alt="" src="img/roleta-hub.png"><div class="rptr" id="rptr"></div></div>
+<aside class="rtabela"><p><b>200 bits</b> = 1 rodada</p><p><b>400 bits</b> = 2 rodadas</p><hr><p><b>5 subs</b> = 1 rodada</p><p><b>10 subs</b> = 2 rodadas</p></aside>
 </section>
 <div id="lb" class="card" hidden></div>
 </main>
