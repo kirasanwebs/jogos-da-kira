@@ -15,7 +15,7 @@ const MED=[
  ["bingo","🔥 BINGO!","Faz uma linha no bingo"],
  ["todos","🏆 Completista","Joga os 5 jogos"],
  ["fiel","💖 Fã fiel","Joga em 5 dias diferentes"]];
-const NOME={wordle:"Wordle da Kira",memoria:"Memória",reflexos:"Reflexos",seq:"Sequência",bingo:"Bingo da live"};
+const NOME={wordle:"Wordle da Kira",memoria:"Memória",reflexos:"Reflexos",seq:"Sequência",bingo:"Bingo da live",blocos:"Blocos da Kira",cartas:"Cartas da Kira",linha:"4 em linha"};
 function vibra(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 function aviso(t){const d=el("div","toast",t);document.getElementById("toasts").appendChild(d);setTimeout(()=>d.remove(),3200)}
 function confetti(){const c=["#c53a3a","#5f86b0","#e9c77b","#5aa37a"];for(let i=0;i<60;i++){const d=el("i","conf");d.style.left=Math.random()*100+"vw";d.style.background=c[i%4];d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}}
@@ -35,11 +35,11 @@ function fim(jogo,pts,info){
  if(jogo==="reflexos"&&pts>=20)da("reflexos");
  if(jogo==="seq"&&pts>=8)da("seq");
  if(jogo==="bingo"){da("bingo");confetti();vibra([80,60,80])}
- if(Object.keys(P.jogos).length>=5)da("todos");
+ if(["wordle","memoria","reflexos","seq","bingo"].every(j=>P.jogos[j]))da("todos");
  if(P.dias.length>=5)da("fiel");
  gravar("kira.perfil",P);perfil();
  if(jogo!=="bingo"&&pts>0&&window.Online)Online.enviar(jogo,pts);
- if(jogo!=="wordle"&&jogo!=="bingo"){const un={memoria:" jogadas",reflexos:" pontos",seq:" rondas"}[jogo];botao(jogo,{jogo:NOME[jogo],destaque:pts+un})}
+ if(jogo!=="wordle"&&jogo!=="bingo"&&pts>0){const un={memoria:" jogadas",reflexos:" pontos",seq:" rondas",blocos:" pontos",cartas:" vitórias seguidas",linha:" vitórias seguidas"}[jogo];botao(jogo,{jogo:NOME[jogo],destaque:pts+un})}
 }
 function botao(jogo,dados){const s=document.getElementById(jogo);s.querySelector(".part")?.remove();const w=el("div","again part"),b=el("button","go","Partilhar imagem");b.onclick=()=>partilhar(dados);w.appendChild(b);s.appendChild(w)}
 async function partilhar({jogo,destaque,grelha}){
