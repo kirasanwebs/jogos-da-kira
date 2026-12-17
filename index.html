@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jogos da Kira</title>
+<title>Jogos da Kira (teste)</title>
+<meta name="claude:search" content="Teste de um site de mini jogos: Wordle, memória, bingo, roleta, 4 em linha, xadrez, jogo do galo, cartas, blocos e um mural de píxeis. Joga-se contra o robô. Tema escuro e claro.">
 <meta name="theme-color" content="#c53a3a">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="icon" href="img/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="novos.css">
 </head>
 <body>
 <div id="loading">
@@ -32,6 +33,12 @@
 <button class="gc" data-g="bingo"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="34" height="34" rx="10" fill="#c53a3a"/><circle cx="13" cy="13" r="3" fill="#fff"/><circle cx="20" cy="13" r="3" fill="#fff"/><circle cx="27" cy="13" r="3" fill="#fff"/><circle cx="13" cy="20" r="3" fill="#fff"/><circle cx="20" cy="20" r="3" fill="#e9c77b"/><circle cx="27" cy="20" r="3" fill="#fff"/><circle cx="13" cy="27" r="3" fill="#fff"/><circle cx="20" cy="27" r="3" fill="#fff"/><circle cx="27" cy="27" r="3" fill="#fff"/></svg></span><span class="gt"><span class="gn">Bingo da live</span><span class="gd">Marca o que for acontecendo enquanto vês a live e faz linha.</span><span class="chips"><em>Durante a live</em><em>Cartela 5x5</em></span></span><span class="play">Jogar</span></button>
 <button class="gc" data-g="reflexos"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="#c53a3a"/><circle cx="20" cy="20" r="10" fill="#fffaf1"/><circle cx="20" cy="20" r="4.5" fill="#c53a3a"/></svg></span><span class="gt"><span class="gn">Reflexos</span><span class="gd">Toca no alvo o mais depressa que conseguires durante 20 segundos.</span><span class="chips"><em>Arcade</em><em>20 segundos</em></span></span><span class="play">Jogar</span></button>
 <button class="gc" data-g="roleta"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="16" fill="#f8d3ee"/><path d="M20 20 L20 4 A16 16 0 0 1 31.3 8.7Z" fill="#9ea2f4"/><path d="M20 20 L20 36 A16 16 0 0 1 8.7 31.3Z" fill="#c7f6cd"/><path d="M20 20 L4 20 A16 16 0 0 1 8.7 8.7Z" fill="#f9f6b4"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg></span><span class="gt"><span class="gn">Roleta da Kira</span><span class="gd">Gira a roleta e vê que desafio ou consequência calha.</span></span></button>
+<button class="gc" data-g="linha" data-duelo><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="11" cy="29" r="7" fill="#c53a3a"/><circle cx="29" cy="29" r="7" fill="#e5b53c"/><circle cx="20" cy="17" r="7" fill="#c53a3a"/><circle cx="31" cy="9" r="5" fill="#5f86b0"/></svg></span><span class="gt"><span class="gn">4 em linha</span><span class="gd">Junta quatro fichas seguidas antes do adversário.</span><span class="chips"><em>Robô</em><em>Online</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="xadrez" data-duelo><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="3" width="34" height="34" rx="8" fill="#f1e4cf"/><path d="M3 11a8 8 0 018-8h9v17H3zM20 20h17v9a8 8 0 01-8 8h-9z" fill="#b89572"/></svg></span><span class="gt"><span class="gn">Xadrez</span><span class="gd">Dá xeque-mate ao rei adversário.</span><span class="chips"><em>Robô</em><em>Online</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="galo" data-duelo><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M15 4v32M26 4v32M4 15h32M4 26h32" stroke="#9a8f84" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3.5" fill="#c53a3a"/></svg></span><span class="gt"><span class="gn">Jogo do galo</span><span class="gd">Três em linha, como na escola.</span><span class="chips"><em>Robô</em><em>Online</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="cartas" data-duelo><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="5" y="8" width="18" height="27" rx="5" fill="#5f86b0" transform="rotate(-10 14 21)"/><rect x="17" y="6" width="18" height="27" rx="5" fill="#c53a3a" transform="rotate(10 26 19)"/></svg></span><span class="gt"><span class="gn">Cartas da Kira</span><span class="gd">Combina cor ou número e livra-te das cartas todas.</span><span class="chips"><em>Robô</em><em>Online</em><em>2 jogadores</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="blocos"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M4 24h11v11H4zM15 24h11v11H15zM26 24h11v11H26z" fill="#5aa37a" stroke="#fffaf1"/><path d="M15 13h11v11H15z" fill="#e5b53c"/></svg></span><span class="gt"><span class="gn">Blocos da Kira</span><span class="gd">Arrasta as peças, limpa linhas e colunas e faz o máximo de pontos.</span><span class="chips"><em>Puzzle</em><em>Por pontos</em></span></span><span class="play">Jogar</span></button>
+<button class="gc" data-g="mural"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><rect x="4" y="4" width="32" height="32" rx="7" fill="#f1e4cf"/><path d="M9 9h7v7H9zM23 16h7v7h-7z" fill="#c53a3a"/><path d="M16 16h7v7h-7z" fill="#5f86b0"/><path d="M9 23h7v7H9z" fill="#e5b53c"/></svg></span><span class="gt"><span class="gn">Mural da Kira</span><span class="gd">Um desenho feito por todos, um píxel de cada vez.</span><span class="chips"><em>Só online</em></span></span><span class="play">Jogar</span></button>
 <div class="gc soon"><span class="gb"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 10v20M10 20h20" stroke="#9a8f84" stroke-width="4" stroke-linecap="round"/></svg></span><span class="gt"><span class="gn">Mais jogos em breve</span><span class="gd">Há novidades a caminho.</span></span></div>
 </div>
 <div id="gbar" hidden><button class="back" id="back">← Menu</button><strong id="gname"></strong></div>
@@ -54,16 +61,28 @@
 <div class="rstage"><canvas id="rwheel" width="900" height="900" tabindex="0" aria-label="Roleta, clica para girar"></canvas><img class="rhub" alt="" src="img/roleta-hub.png"><div class="rptr" id="rptr"></div></div>
 <aside class="rtabela"><p><b>200 bits</b> = 1 rodada</p><p><b>400 bits</b> = 2 rodadas</p><hr><p><b>5 subs</b> = 1 rodada</p><p><b>10 subs</b> = 2 rodadas</p></aside>
 </section>
+<section id="linha" hidden></section>
+<section id="xadrez" hidden></section>
+<section id="galo" hidden></section>
+<section id="cartas" hidden></section>
+<section id="blocos" hidden></section>
+<section id="mural" hidden></section>
 <div id="lb" class="card" hidden></div>
 </main>
 <div id="painel" hidden><div id="folha" role="dialog" aria-modal="true"></div></div>
 <div id="toasts" aria-live="polite"></div>
 
+<script src="js/shim.js"></script>
 <script src="config.js"></script>
 <script src="js/palavras.js"></script>
 <script src="js/extra.js"></script>
 <script src="js/app.js"></script>
 <script src="js/online.js"></script>
 <script src="js/roleta.js"></script>
+<script src="js/duelo.js"></script>
+<script src="js/tabuleiros.js"></script>
+<script src="js/cartas.js"></script>
+<script src="js/blocos.js"></script>
+<script src="js/mural.js"></script>
 </body>
 </html>
