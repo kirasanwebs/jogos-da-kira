@@ -94,7 +94,7 @@ function montar(o){
  function layoutMao(){const n=mao.length;
   mao.forEach((c,i)=>{const f=n>1?i/(n-1)-.5:0,W=Math.min(larguraMao,n*1.5),h=i===hov||i===sel;
    const x=f*W,y=1.25-Math.abs(f)*.4+(h?.55:0),z=zMao+f*f*2+(h?.6:0);
-   poe(c.g,[x,y+i*.012,z],-1.0-(h?.1:0),0,-f*.5,h?1.3:1.1)})}
+   poe(c.g,[x,y+i*.02,z],-1.0-(h?.1:0),0,-f*.5,h?1.3:1.1)})}
  function layoutAdv(){const n=adv.length,W=Math.min(7,n*.8);adv.forEach((g,i)=>{const f=n>1?i/(n-1)-.5:0;poe(g,[-f*W,1.0-Math.abs(f)*.3+i*.01,-4.1-f*f*1.2],.9,Math.PI,f*.45,.95)})}
  function atualiza(v,txt){ult=v;
   const ordem=v.mao.map((k,i)=>({k,i,ok:v.ok[i]})).sort((a,b)=>(a.k.c<0)-(b.k.c<0)||a.k.c-b.k.c||(+a.k.v||99)-(+b.k.v||99)||(a.k.v<b.k.v?-1:1));
@@ -109,7 +109,8 @@ function montar(o){
    if(j>=0)g=gone.splice(j,1)[0].g;
    else{g=carta(v.topo);const a=adv[adv.length-1];if(a&&!primeira){poe(g,[a.position.x,a.position.y,a.position.z],.9,Math.PI,0,1,true);dispoe(adv.pop())}else poe(g,primeira?[DES[0],.05,DES[2]]:[0,1,-5],PRATO,0,0,ESC,primeira)}
    pilha.push(g);poe(g,[DES[0]+rnd()*.3,.05+pilha.length*.08,DES[2]+rnd()*.3],-PRATO,rnd()*.7,0,ESC);
-   while(pilha.length>5)dispoe(pilha.shift())}
+   while(pilha.length>5)dispoe(pilha.shift());
+   pilha.forEach((c,i)=>{c.userData.t.p.y=.05+i*.09})}
   gone.forEach(c=>dispoe(c.g));gone=[];
   const alvo=Math.min(v.outras,15);
   while(adv.length>alvo)dispoe(adv.pop());
