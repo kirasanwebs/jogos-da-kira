@@ -66,12 +66,17 @@ function montar(o){
   x.save();x.translate(w/2,h/2);x.rotate(-.5);x.scale(1,1.55);x.beginPath();x.arc(0,0,58,0,7);x.fillStyle="#c53a3a";x.fill();x.restore();
   x.fillStyle="#f6d46b";x.font="italic 800 46px sans-serif";x.textAlign="center";x.textBaseline="middle";x.strokeStyle="#1b1226";x.lineWidth=6;x.strokeText("KIRA",w/2,h/2);x.fillText("KIRA",w/2,h/2);
   x.font="700 22px sans-serif";x.fillStyle="#fff";x.fillText("♛",w/2,34);x.fillText("♛",w/2,h-34)});
- const aneis=CORES.map((_,c)=>cn(200,278,(x,w,h)=>{rr(x,5,5,w-10,h-10,20);x.lineWidth=14;x.strokeStyle=HEX[c];x.stroke()}));
+ // cartas pretas de ação: a cor vai pintada na própria carta (moldura), para não haver peças soltas por cima
+ const CP={};
+ function faceTex(k){const n=chaveDe(k);
+  if(k.c>=0&&/^(salta|volta|mais2)$/.test(k.v)){const kk=n+"#"+k.c;if(CP[kk])return CP[kk];
+   const c=document.createElement("canvas");c.width=200;c.height=278;const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;CP[kk]=t;
+   const im=new Image();im.onload=()=>{const x=c.getContext("2d");x.drawImage(im,0,0,200,278);x.globalCompositeOperation="source-atop";x.lineWidth=20;x.strokeStyle=HEX[k.c];rr(x,7,7,186,264,18);x.stroke();t.needsUpdate=true};im.src="img/cartas/"+n+".webp";return t}
+  return tex(n)}
  const geo=new T.PlaneGeometry(CW,CH);
  function carta(k){const g=new T.Group();g.rotation.order="YXZ";
-  const m=new T.MeshBasicMaterial({map:k?tex(chaveDe(k)):costas,alphaTest:.5});
+  const m=new T.MeshBasicMaterial({map:k?faceTex(k):costas,alphaTest:.5});
   const f=new T.Mesh(geo,m);f.position.z=.004;g.add(f);
-  if(k&&k.c>=0&&/^(salta|volta|mais2)$/.test(k.v)){const q=new T.Mesh(geo,new T.MeshBasicMaterial({map:aneis[k.c],transparent:true,depthWrite:false}));q.position.z=.006;g.add(q)}
   const b=new T.Mesh(geo,new T.MeshBasicMaterial({map:costas,alphaTest:.5}));b.rotation.y=Math.PI;b.position.z=-.004;g.add(b);
   g.userData={m,f,k,t:{p:new T.Vector3(),rx:0,ry:0,rz:0,s:1}};scene.add(g);return g}
  const poe=(g,p,rx,ry,rz,s,logo)=>{const t=g.userData.t;t.p.set(p[0],p[1],p[2]);t.rx=rx;t.ry=ry;t.rz=rz;t.s=s||1;if(logo){g.position.copy(t.p);g.rotation.set(rx,ry,rz);g.scale.setScalar(t.s)}};
@@ -103,8 +108,8 @@ function montar(o){
   if(mudou){let g=null;const j=gone.findIndex(c=>c.k.c===v.topo.c&&c.k.v===v.topo.v);
    if(j>=0)g=gone.splice(j,1)[0].g;
    else{g=carta(v.topo);const a=adv[adv.length-1];if(a&&!primeira){poe(g,[a.position.x,a.position.y,a.position.z],.9,Math.PI,0,1,true);dispoe(adv.pop())}else poe(g,primeira?[DES[0],.05,DES[2]]:[0,1,-5],PRATO,0,0,ESC,primeira)}
-   pilha.push(g);poe(g,[DES[0]+rnd()*.5,.05+pilha.length*.08,DES[2]+rnd()*.4],-PRATO,rnd()*1.1,0,ESC);
-   while(pilha.length>7)dispoe(pilha.shift())}
+   pilha.push(g);poe(g,[DES[0]+rnd()*.3,.05+pilha.length*.08,DES[2]+rnd()*.3],-PRATO,rnd()*.7,0,ESC);
+   while(pilha.length>5)dispoe(pilha.shift())}
   gone.forEach(c=>dispoe(c.g));gone=[];
   const alvo=Math.min(v.outras,15);
   while(adv.length>alvo)dispoe(adv.pop());
