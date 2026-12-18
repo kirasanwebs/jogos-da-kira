@@ -65,6 +65,7 @@ function comeca(id,op,s){
   fim:(t,r)=>{msg.textContent=t;if(window.Extra&&Extra.vibra)Extra.vibra(80);if(r&&(op.modo==="robo"||op.modo==="online")&&!contado){contado=true;registo(id,r,op)}}};
  fundo.appendChild(botao("Jogar outra vez",()=>{ctx.enviar({t:"novo"});comeca(id,op,s)}));
  fundo.appendChild(botao("Mudar de modo",()=>lobby(id),"mini cinza"));
+ ctx.outra=()=>fundo.children[0].click();ctx.sair=()=>fundo.children[1].click();
  s.jogo=jogos[id](ctx);
 }
 function registar(id,fabrica,opc){jogos[id]=fabrica;opcoes[id]=opc||{}}
