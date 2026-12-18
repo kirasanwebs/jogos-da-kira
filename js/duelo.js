@@ -7,7 +7,8 @@ const botao=(txt,fn,cls)=>{const b=el("button",cls||"go",txt);b.type="button";b.
 function carregaPeer(){return window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=el("script");s.src=PEER;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)})}
 const codigo=()=>Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("");
 
-function parar(){if(!ativo)return;const a=ativo;ativo=null;a.vivo=false;if(a.jogo)a.jogo.parar();if(a.peer)a.peer.destroy()}
+const extras={};
+function parar(){if(!ativo)return;const a=ativo;ativo=null;a.vivo=false;if(a.jogo)a.jogo.parar();if(a.fim)try{a.fim()}catch(e){}if(a.peer)a.peer.destroy()}
 
 function lobby(id,aviso){
  parar();const sec=document.getElementById(id);sec.innerHTML="";
@@ -25,6 +26,7 @@ function lobby(id,aviso){
  const ent=el("button","mini","Entrar");f.appendChild(inp);f.appendChild(ent);
  f.onsubmit=e=>{e.preventDefault();const k=inp.value.trim().toUpperCase();if(k.length===5)entrar(id,k,info);else info.textContent="O código tem 5 letras ou números."};
  caixa.appendChild(f);caixa.appendChild(info);
+ if(extras[id])extras[id](caixa,s);
 }
 function novaLigacao(info,fazer){
  const s=ativo;if(s.peer){s.peer.destroy();s.peer=null}
@@ -71,5 +73,5 @@ function comeca(id,op,s){
 function registar(id,fabrica,opc){jogos[id]=fabrica;opcoes[id]=opc||{}}
 document.querySelectorAll(".gc[data-duelo]").forEach(b=>b.addEventListener("click",()=>lobby(b.dataset.g)));
 document.getElementById("back").addEventListener("click",parar);
-return{registar,el,botao,parar};
+return{registar,el,botao,parar,carregaPeer,sessao:()=>ativo,extra:(id,f)=>{extras[id]=f}};
 })();

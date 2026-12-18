@@ -83,5 +83,5 @@ registar("cartas",ctx=>{
   if(manda){if(d.t==="a"&&d.m){if(age(s,1,d.m))atualiza()}else if(d.t==="pronto"){ctx.enviar(perfilMsg());ctx.enviar({t:"v",v:vista(s,1)})}}
   else if(d.t==="v")mostra(d.v)}};
 });
-window.RegrasCartas={inicio,age,robo};
+window.RegrasCartas={inicio,age,robo,serve,baralho,CORES};
 })();
