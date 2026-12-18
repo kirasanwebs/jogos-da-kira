@@ -1,5 +1,8 @@
 // Cloudflare Pages Function. Precisa de uma base de dados D1 ligada com o nome MURAL.
 // Opcional: variável secreta MURAL_CHAVE para limpar o mural.
+// Para desenhar é preciso ter sessão iniciada (Twitch/Discord). Variáveis de texto no Cloudflare:
+//   SUPABASE_URL  = o endereço do teu projeto Supabase
+//   SUPABASE_ANON_KEY = a chave pública (publishable) do Supabase, a mesma do config.js
 // Cada píxel guarda 3 letras hexadecimais (cor RGB de 12 bits). Mural de 96 x 96.
 const N=96, LEN=N*N*3, MAXPX=1500, GAP=300; // GAP = milissegundos entre envios, por pessoa
 const json=(o,status=200)=>new Response(JSON.stringify(o),{status,headers:{"content-type":"application/json","cache-control":"no-store"}});
@@ -10,6 +13,17 @@ async function prepara(db){
     db.prepare("CREATE TABLE IF NOT EXISTS espera2 (quem TEXT PRIMARY KEY, t INTEGER NOT NULL)"),
     db.prepare("INSERT OR IGNORE INTO mural2 (id, d) VALUES (1, ?1)").bind("f".repeat(LEN)),
   ]);
+}
+
+async function utilizador(request,env){
+  const m=(request.headers.get("authorization")||"").match(/^Bearer (.+)$/i);
+  if(!m) return null;
+  try{
+    const r=await fetch(env.SUPABASE_URL.replace(/\/$/,"")+"/auth/v1/user",{headers:{apikey:env.SUPABASE_ANON_KEY,authorization:"Bearer "+m[1]}});
+    if(!r.ok) return null;
+    const u=await r.json();
+    return u&&u.id?String(u.id):null;
+  }catch{return null}
 }
 
 export async function onRequestGet({env}){
@@ -33,8 +47,10 @@ export async function onRequestPost({request,env}){
   for(const q of p){
     if(!Array.isArray(q)||!Number.isInteger(q[0])||!Number.isInteger(q[1])||q[0]<0||q[0]>=N*N||q[1]<0||q[1]>4095) return json({erro:"píxel inválido"},400);
   }
-  const ip=request.headers.get("CF-Connecting-IP")||"local";
-  const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mural:"+ip));
+  if(!env.SUPABASE_URL||!env.SUPABASE_ANON_KEY) return json({erro:"falta configurar o login no mural"},503);
+  const uid=await utilizador(request,env);
+  if(!uid) return json({erro:"sem sessão"},401);
+  const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mural:"+uid));
   const quem=[...new Uint8Array(h)].slice(0,12).map(v=>v.toString(16).padStart(2,"0")).join("");
   const agora=Date.now();
   // só avança se já passou o tempo de espera (atómico)
