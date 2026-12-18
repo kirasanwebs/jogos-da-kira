@@ -78,7 +78,7 @@ function tabela(){const box=$("lb"),g=jogo||menuJogo,n=++pedido;
   box.appendChild(tb)})}
 function ranking(g){jogo=g;tabela()}
 async function enviar(g,pts){if(!db||!user)return;const{error}=await db.rpc("submit_score",{p_game:g,p_score:pts});if(error)Extra.aviso("Não deu para guardar no ranking");else tabela()}
-window.Online={desenhaLogin,ranking,enviar,perfil:()=>eu?{nome:eu.name,avatar:eu.avatar||null}:null};
+window.Online={desenhaLogin,ranking,enviar,perfil:()=>eu?{nome:eu.name,avatar:eu.avatar||null}:null,entrou:()=>!!user,entrar,token:async()=>{if(!db)return null;const{data}=await db.auth.getSession();return data&&data.session?data.session.access_token:null}};
 
 async function sessao(u){if((u?.id||null)===(user?.id||null))return;user=u;eu=null;social={requests:[],friends:[],notes:[]};$("folha").textContent="";topo();Extra.perfil();
  if(user){const{data}=await db.rpc("sync_profile");eu=data;Extra.perfil();await atualiza()}desenhaPainel();tabela()}
