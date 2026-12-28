@@ -1,5 +1,5 @@
 (function(){
-const TESTE = true;
+const TESTE = false;
 if (TESTE && !location.search.includes("mudar")) return;
 const d = {};
 for (let i = 0; i < localStorage.length; i++) {
